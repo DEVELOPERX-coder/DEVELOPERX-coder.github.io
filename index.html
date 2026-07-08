@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DEVELOPERX — LeetCode Solutions & Tutorials</title>
+  <meta name="description" content="LeetCode solutions with code and video explanations. Watch, read, and code along.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="/" class="nav-brand">
+        <span class="nav-brand-icon">DX</span>
+        DEVELOPERX
+      </a>
+      <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/leetcode/">LeetCode</a></li>
+        <li><a href="/roadmaps.html">Roadmaps</a></li>
+        <li><a href="/about.html">About</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <h1>LeetCode Solutions with Video</h1>
+    <p>Read the problem, study the code, and watch the explanation — all in one place. Built for learners who follow along on YouTube and Instagram.</p>
+    <div class="hero-actions">
+      <a href="/leetcode/" class="btn btn-primary">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        Browse Solutions
+      </a>
+      <a href="https://github.com/DEVELOPERX-coder/DEVELOPERX-coder.github.io" target="_blank" rel="noopener" class="btn btn-secondary">GitHub ↗</a>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="problems-grid" id="featured-problems" style="max-width:960px;margin:0 auto 3rem"></div>
+  </div>
+
+  <footer class="footer">
+    <p>Made by <a href="/about.html">DEVELOPERX</a> · LeetCode solutions with video walkthroughs</p>
+  </footer>
+
+  <script src="/assets/js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      const el = document.getElementById('featured-problems');
+      try {
+        const problems = await DEVELOPERX.loadProblems();
+        const featured = problems.slice(0, 3);
+        el.innerHTML = featured.map(p => `
+          <article class="problem-card">
+            <div class="problem-card-header">
+              <span class="problem-card-number">#${p.number}</span>
+              <span class="${DEVELOPERX.difficultyClass(p.difficulty)}">${p.difficulty}</span>
+            </div>
+            <h3><a href="/leetcode/problem.html?id=${p.id}">${p.title}</a></h3>
+            <div class="tags">${DEVELOPERX.renderTags(p.tags)}</div>
+            <div class="problem-card-footer">
+              <span class="video-indicator">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                Video solution
+              </span>
+              <a href="/leetcode/problem.html?id=${p.id}" class="btn btn-sm btn-secondary">View →</a>
+            </div>
+          </article>
+        `).join('');
+      } catch {
+        el.innerHTML = '';
+      }
+    });
+  </script>
+</body>
+</html>

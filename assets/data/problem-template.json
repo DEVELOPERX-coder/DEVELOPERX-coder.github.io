@@ -1,0 +1,25 @@
+{
+  "id": "problem-slug",
+  "number": 0,
+  "title": "Problem Title",
+  "difficulty": "Easy",
+  "tags": ["Array"],
+  "leetcodeUrl": "https://leetcode.com/problems/problem-slug/",
+  "youtubeId": "PASTE_YOUTUBE_VIDEO_ID_HERE",
+  "instagramUrl": "",
+  "description": "Problem description. Use <code>code</code> for inline code and <strong>bold</strong> for emphasis.",
+  "examples": [
+    {
+      "input": "nums = [1,2,3]",
+      "output": "[0,1]",
+      "explanation": "Optional explanation."
+    }
+  ],
+  "constraints": [
+    "1 <= n <= 1000"
+  ],
+  "code": {
+    "language": "cpp",
+    "solution": "class Solution {\npublic:\n    // your solution here\n};"
+  }
+}

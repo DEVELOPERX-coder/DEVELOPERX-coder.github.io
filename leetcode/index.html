@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LeetCode Solutions — DEVELOPERX</title>
+  <meta name="description" content="Browse LeetCode problems with full solutions, code, and video walkthroughs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="/" class="nav-brand">
+        <span class="nav-brand-icon">DX</span>
+        DEVELOPERX
+      </a>
+      <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/leetcode/">LeetCode</a></li>
+        <li><a href="/roadmaps.html">Roadmaps</a></li>
+        <li><a href="/about.html">About</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="container">
+    <header class="page-header">
+      <h1>LeetCode Solutions</h1>
+      <p>Question on the left, YouTube Short on the right — code and video together.</p>
+    </header>
+
+    <div class="guide-panel">
+      <button class="guide-toggle" id="guide-toggle" aria-expanded="false">
+        How to add a new problem
+        <span class="chevron">▼</span>
+      </button>
+      <div class="guide-body" id="guide-body">
+        <p>Adding a new solution takes one edit to <code>assets/data/problems.json</code>. Copy an existing entry and update the fields:</p>
+        <ol>
+          <li><code>id</code> — URL slug (e.g. <code>"binary-search"</code>)</li>
+          <li><code>number</code> — LeetCode problem number</li>
+          <li><code>title</code> — Problem name</li>
+          <li><code>difficulty</code> — <code>Easy</code>, <code>Medium</code>, or <code>Hard</code></li>
+          <li><code>tags</code> — Array of topic tags</li>
+          <li><code>leetcodeUrl</code> — Link to the problem on LeetCode</li>
+          <li><code>youtubeId</code> — YouTube video ID from your Short/Reel URL<br>
+            e.g. <code>youtube.com/shorts/<strong>dQw4w9WgXcQ</strong></code> → use <code>dQw4w9WgXcQ</code></li>
+          <li><code>instagramUrl</code> — (optional) Link to your Instagram reel</li>
+          <li><code>description</code>, <code>examples</code>, <code>constraints</code> — Problem text (HTML allowed)</li>
+          <li><code>code.solution</code> — Your solution code</li>
+        </ol>
+        <p>Push to GitHub and your site updates automatically. The problem will appear at:</p>
+        <pre>/leetcode/problem.html?id=your-problem-id</pre>
+      </div>
+    </div>
+
+    <div class="filter-bar">
+      <input type="search" id="search" class="search-input" placeholder="Search by title, tag, or number…" autocomplete="off">
+      <div class="filter-pills">
+        <button class="filter-pill active" data-filter="all">All</button>
+        <button class="filter-pill" data-filter="easy">Easy</button>
+        <button class="filter-pill" data-filter="medium">Medium</button>
+        <button class="filter-pill" data-filter="hard">Hard</button>
+      </div>
+    </div>
+
+    <div class="problems-grid" id="problems-grid"></div>
+  </div>
+
+  <footer class="footer">
+    <p>Made by <a href="/about.html">DEVELOPERX</a> · LeetCode solutions with video walkthroughs</p>
+  </footer>
+
+  <script src="/assets/js/app.js"></script>
+  <script src="/assets/js/leetcode-list.js"></script>
+  <script>
+    document.getElementById('guide-toggle')?.addEventListener('click', function () {
+      const body = document.getElementById('guide-body');
+      const open = body.classList.toggle('open');
+      this.classList.toggle('open', open);
+      this.setAttribute('aria-expanded', open);
+    });
+  </script>
+</body>
+</html>
