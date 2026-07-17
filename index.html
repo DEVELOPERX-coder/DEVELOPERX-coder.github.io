@@ -3,19 +3,34 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DEVELOPERX — LeetCode Solutions & Tutorials</title>
-  <meta name="description" content="LeetCode solutions with code and video explanations. Watch, read, and code along.">
+  <title>MOSMO — Make IT Easy</title>
+  <meta name="description" content="Open-source learning: readable guides alongside YouTube videos. Make IT Easy.">
+  <link rel="icon" type="image/png" href="/assets/images/Logo_Mosmopen.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('mosmo-theme');
+        if (t !== 'light' && t !== 'dark') {
+          t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
   <link rel="stylesheet" href="/assets/css/styles.css">
 </head>
 <body>
   <nav class="nav">
     <div class="nav-inner">
       <a href="/" class="nav-brand">
-        <span class="nav-brand-icon">DX</span>
-        DEVELOPERX
+        <img src="/assets/images/Logo_Mosmopen.png" alt="MOSMO" class="nav-brand-logo" width="36" height="36">
+        <span class="nav-brand-text">
+          <span class="nav-brand-name">MOSMO</span>
+          <span class="nav-brand-tagline">Make IT Easy</span>
+        </span>
       </a>
       <ul class="nav-links">
         <li><a href="/">Home</a></li>
@@ -26,24 +41,64 @@
     </div>
   </nav>
 
+  <!-- YouTube channel banner size: 2560×1440 (16:9) — shown full-width within layout -->
+  <div class="hero-banner-wrap">
+    <img
+      src="/assets/images/Banner_Mosmopen.png"
+      alt="MOSMO — Make IT Easy"
+      class="hero-banner"
+      width="2560"
+      height="1440"
+      decoding="async"
+    >
+  </div>
+
   <section class="hero">
-    <h1>LeetCode Solutions with Video</h1>
-    <p>Read the problem, study the code, and watch the explanation — all in one place. Built for learners who follow along on YouTube and Instagram.</p>
+    <p class="tagline">Open source · Read + watch · Learn at your pace</p>
+    <h1>Readable guides with video, side by side</h1>
+    <p>Clear written explanations next to YouTube walkthroughs — so you can pause, re-read, and actually understand.</p>
     <div class="hero-actions">
-      <a href="/leetcode/" class="btn btn-primary">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-        Browse Solutions
-      </a>
+      <a href="/leetcode/" class="btn btn-primary">Browse LeetCode</a>
+      <a href="https://www.youtube.com/@mosmopen" target="_blank" rel="noopener" class="btn btn-secondary">YouTube ↗</a>
       <a href="https://github.com/DEVELOPERX-coder/DEVELOPERX-coder.github.io" target="_blank" rel="noopener" class="btn btn-secondary">GitHub ↗</a>
     </div>
   </section>
 
-  <div class="container">
-    <div class="problems-grid" id="featured-problems" style="max-width:960px;margin:0 auto 3rem"></div>
+  <div class="features">
+    <div class="feature-card">
+      <div class="feature-icon">📖</div>
+      <h3>Readable content</h3>
+      <p>Problem text, examples, and clean code you can follow without rushing.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">▶</div>
+      <h3>YouTube alongside</h3>
+      <p>Watch the short or full walkthrough while the write-up stays open.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">◇</div>
+      <h3>Open source</h3>
+      <p>Everything lives on GitHub — fork it, fix it, or add your own notes.</p>
+    </div>
+  </div>
+
+  <p class="section-label">Recent solutions</p>
+  <div class="container" style="padding-top:0">
+    <div class="problems-grid" id="featured-problems"></div>
   </div>
 
   <footer class="footer">
-    <p>Made by <a href="/about.html">DEVELOPERX</a> · LeetCode solutions with video walkthroughs</p>
+    <div class="footer-brand">
+      <img src="/assets/images/Logo_Mosmopen.png" alt="" class="footer-logo" width="22" height="22">
+      <span>MOSMO</span>
+    </div>
+    <div class="footer-social">
+      <a href="https://www.youtube.com/@mosmopen" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://www.instagram.com/mosmopen/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://leetcode.com/u/sachin_rayal/" target="_blank" rel="noopener">LeetCode</a>
+      <a href="/about.html#donate">Donate</a>
+    </div>
+    <p>Make IT Easy · <a href="/about.html">About</a> · <a href="https://github.com/DEVELOPERX-coder/DEVELOPERX-coder.github.io" target="_blank" rel="noopener">Open source</a></p>
   </footer>
 
   <script src="/assets/js/app.js"></script>
@@ -64,7 +119,7 @@
             <div class="problem-card-footer">
               <span class="video-indicator">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                Video solution
+                Video + notes
               </span>
               <a href="/leetcode/problem.html?id=${p.id}" class="btn btn-sm btn-secondary">View →</a>
             </div>

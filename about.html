@@ -3,18 +3,34 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About — DEVELOPERX</title>
+  <title>About — MOSMO</title>
+  <meta name="description" content="MOSMO — Make IT Easy. Open-source LeetCode notes with YouTube Shorts. YouTube, Instagram, LeetCode, and support via UPI.">
+  <link rel="icon" type="image/png" href="/assets/images/Logo_Mosmopen.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('mosmo-theme');
+        if (t !== 'light' && t !== 'dark') {
+          t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
   <link rel="stylesheet" href="/assets/css/styles.css">
 </head>
 <body>
   <nav class="nav">
     <div class="nav-inner">
       <a href="/" class="nav-brand">
-        <span class="nav-brand-icon">DX</span>
-        DEVELOPERX
+        <img src="/assets/images/Logo_Mosmopen.png" alt="MOSMO" class="nav-brand-logo" width="36" height="36">
+        <span class="nav-brand-text">
+          <span class="nav-brand-name">MOSMO</span>
+          <span class="nav-brand-tagline">Make IT Easy</span>
+        </span>
       </a>
       <ul class="nav-links">
         <li><a href="/">Home</a></li>
@@ -27,13 +43,92 @@
 
   <div class="container">
     <header class="page-header">
-      <h1>About DEVELOPERX</h1>
-      <p>LeetCode solutions with video walkthroughs on YouTube and Instagram — all in one place.</p>
+      <h1>About MOSMO</h1>
+      <p>Make IT Easy — open-source learning with readable notes next to YouTube Shorts.</p>
     </header>
+
+    <div class="prose">
+      <p>
+        Hi, I’m <strong>Sachin Rayal</strong>. MOSMO is my open-source site for learning DSA and LeetCode
+        without the noise: each write-up sits beside a short video so you can read, pause, and rewatch
+        at your own pace.
+      </p>
+      <p>
+        Content is free forever. The code, problem notes, and site layout all live on GitHub so anyone
+        can fork, fix, or add more solutions.
+      </p>
+    </div>
+
+    <div class="about-grid">
+      <article class="about-card">
+        <h3>YouTube</h3>
+        <p>Daily LeetCode Shorts, POTD walkthroughs, and contest solutions.</p>
+        <a class="btn btn-primary" href="https://www.youtube.com/@mosmopen" target="_blank" rel="noopener">
+          @mosmopen ↗
+        </a>
+      </article>
+      <article class="about-card">
+        <h3>Instagram</h3>
+        <p>Quick reels and tips — same problems, phone-friendly format.</p>
+        <a class="btn btn-secondary" href="https://www.instagram.com/mosmopen/" target="_blank" rel="noopener">
+          @mosmopen ↗
+        </a>
+      </article>
+      <article class="about-card">
+        <h3>LeetCode</h3>
+        <p>My profile — solutions I practice and explain on video.</p>
+        <a class="btn btn-secondary" href="https://leetcode.com/u/sachin_rayal/" target="_blank" rel="noopener">
+          sachin_rayal ↗
+        </a>
+      </article>
+      <article class="about-card">
+        <h3>GitHub</h3>
+        <p>This site is open source. Issues and PRs are welcome.</p>
+        <a class="btn btn-secondary" href="https://github.com/DEVELOPERX-coder/DEVELOPERX-coder.github.io" target="_blank" rel="noopener">
+          Open repository ↗
+        </a>
+      </article>
+    </div>
+
+    <div class="prose">
+      <h2>What you’ll find here</h2>
+      <ul>
+        <li>Readable problem statements, examples, and C++ solutions</li>
+        <li>Embedded YouTube Shorts next to each write-up</li>
+        <li>Links to Instagram and the original LeetCode problem</li>
+        <li>Roadmaps and more topics as the library grows</li>
+      </ul>
+    </div>
+
+    <section class="donate-section" id="donate" aria-labelledby="donate-heading">
+      <h2 id="donate-heading">Support MOSMO</h2>
+      <p>If these notes or shorts helped you, you can support the work with a UPI donation. Every bit helps keep content free and open source.</p>
+      <div class="upi-qr-wrap">
+        <img
+          class="upi-qr"
+          src="/assets/images/UPI.jpg"
+          alt="UPI QR code to donate to MOSMO"
+          width="280"
+          height="355"
+          loading="lazy"
+        >
+        <p class="upi-note">Scan with any UPI app (GPay, PhonePe, Paytm, etc.)</p>
+      </div>
+    </section>
   </div>
 
   <footer class="footer">
-    <p>Made by DEVELOPERX</p>
+    <div class="footer-brand">
+      <img src="/assets/images/Logo_Mosmopen.png" alt="" class="footer-logo" width="22" height="22">
+      <span>MOSMO</span>
+    </div>
+    <div class="footer-social">
+      <a href="https://www.youtube.com/@mosmopen" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://www.instagram.com/mosmopen/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://leetcode.com/u/sachin_rayal/" target="_blank" rel="noopener">LeetCode</a>
+      <a href="https://github.com/DEVELOPERX-coder/DEVELOPERX-coder.github.io" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <p>Make IT Easy · Open source</p>
   </footer>
 
   <script src="/assets/js/app.js"></script>

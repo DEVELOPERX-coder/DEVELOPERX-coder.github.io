@@ -3,20 +3,44 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Problem — DEVELOPERX</title>
-  <meta name="description" content="LeetCode problem with solution code and video walkthrough.">
+  <title>Problem — MOSMO</title>
+  <meta name="description" content="LeetCode problem with readable solution and YouTube walkthrough. Make IT Easy.">
+  <link rel="icon" type="image/png" href="/assets/images/Logo_Mosmopen.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('mosmo-theme');
+        if (t !== 'light' && t !== 'dark') {
+          t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
   <link rel="stylesheet" href="/assets/css/styles.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" data-hljs-theme="light">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" data-hljs-theme="dark" disabled>
+  <script>
+    (function () {
+      var theme = document.documentElement.getAttribute('data-theme') || 'light';
+      document.querySelectorAll('link[data-hljs-theme]').forEach(function (link) {
+        link.disabled = link.getAttribute('data-hljs-theme') !== theme;
+      });
+    })();
+  </script>
 </head>
 <body>
   <nav class="nav">
     <div class="nav-inner">
       <a href="/" class="nav-brand">
-        <span class="nav-brand-icon">DX</span>
-        DEVELOPERX
+        <img src="/assets/images/Logo_Mosmopen.png" alt="MOSMO" class="nav-brand-logo" width="36" height="36">
+        <span class="nav-brand-text">
+          <span class="nav-brand-name">MOSMO</span>
+          <span class="nav-brand-tagline">Make IT Easy</span>
+        </span>
       </a>
       <ul class="nav-links">
         <li><a href="/">Home</a></li>
@@ -41,7 +65,17 @@
   </main>
 
   <footer class="footer">
-    <p>Made by <a href="/about.html">DEVELOPERX</a> · LeetCode solutions with video walkthroughs</p>
+    <div class="footer-brand">
+      <img src="/assets/images/Logo_Mosmopen.png" alt="" class="footer-logo" width="22" height="22">
+      <span>MOSMO</span>
+    </div>
+    <div class="footer-social">
+      <a href="https://www.youtube.com/@mosmopen" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://www.instagram.com/mosmopen/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://leetcode.com/u/sachin_rayal/" target="_blank" rel="noopener">LeetCode</a>
+      <a href="/about.html#donate">Donate</a>
+    </div>
+    <p>Make IT Easy · <a href="/about.html">About</a></p>
   </footer>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>

@@ -55,7 +55,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         <div class="problem-card-footer">
           <span class="video-indicator">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-            Video solution
+            Video + notes
           </span>
           <a href="/leetcode/problem.html?id=${p.id}" class="btn btn-sm btn-secondary">View →</a>
         </div>

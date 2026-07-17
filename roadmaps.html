@@ -3,18 +3,34 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Roadmaps — DEVELOPERX</title>
+  <title>Roadmaps — MOSMO</title>
+  <meta name="description" content="Structured learning roadmaps with readable guides and YouTube videos. Make IT Easy.">
+  <link rel="icon" type="image/png" href="/assets/images/Logo_Mosmopen.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('mosmo-theme');
+        if (t !== 'light' && t !== 'dark') {
+          t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
   <link rel="stylesheet" href="/assets/css/styles.css">
 </head>
 <body>
   <nav class="nav">
     <div class="nav-inner">
       <a href="/" class="nav-brand">
-        <span class="nav-brand-icon">DX</span>
-        DEVELOPERX
+        <img src="/assets/images/Logo_Mosmopen.png" alt="MOSMO" class="nav-brand-logo" width="36" height="36">
+        <span class="nav-brand-text">
+          <span class="nav-brand-name">MOSMO</span>
+          <span class="nav-brand-tagline">Make IT Easy</span>
+        </span>
       </a>
       <ul class="nav-links">
         <li><a href="/">Home</a></li>
@@ -27,19 +43,29 @@
 
   <div class="container">
     <header class="page-header">
-      <h1>Learning Roadmaps</h1>
-      <p>Structured paths for mastering DSA and programming — coming soon.</p>
+      <h1>Learning roadmaps</h1>
+      <p>Structured paths with notes and videos — step by step, without the clutter.</p>
     </header>
 
     <div class="empty-state">
       <h3>Roadmaps are on the way</h3>
-      <p>In the meantime, browse LeetCode solutions with video walkthroughs.</p>
-      <a href="/leetcode/" class="btn btn-primary" style="margin-top:1.5rem">Browse LeetCode Solutions</a>
+      <p>In the meantime, explore LeetCode write-ups with video walkthroughs.</p>
+      <a href="/leetcode/" class="btn btn-primary" style="margin-top:1.25rem">Browse LeetCode</a>
     </div>
   </div>
 
   <footer class="footer">
-    <p>Made by <a href="/about.html">DEVELOPERX</a></p>
+    <div class="footer-brand">
+      <img src="/assets/images/Logo_Mosmopen.png" alt="" class="footer-logo" width="22" height="22">
+      <span>MOSMO</span>
+    </div>
+    <div class="footer-social">
+      <a href="https://www.youtube.com/@mosmopen" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://www.instagram.com/mosmopen/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://leetcode.com/u/sachin_rayal/" target="_blank" rel="noopener">LeetCode</a>
+      <a href="/about.html#donate">Donate</a>
+    </div>
+    <p>Make IT Easy · <a href="/about.html">About</a></p>
   </footer>
 
   <script src="/assets/js/app.js"></script>
