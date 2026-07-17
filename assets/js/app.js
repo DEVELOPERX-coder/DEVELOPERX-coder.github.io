@@ -1,6 +1,13 @@
 const DEVELOPERX = {
+  assetBase() {
+    // Depth-aware base so CSS/JSON work from / and /leetcode/* (and local previews)
+    const path = window.location.pathname || '';
+    if (path.includes('/leetcode/')) return '../assets/';
+    return 'assets/';
+  },
+
   async loadProblems() {
-    const res = await fetch('/assets/data/problems.json');
+    const res = await fetch(`${this.assetBase()}data/problems.json`);
     if (!res.ok) throw new Error('Failed to load problems');
     return res.json();
   },
